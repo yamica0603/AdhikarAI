@@ -84,6 +84,7 @@ def apply_theme_css(night_mode: bool) -> None:
             "bg": "#1D222B",
             "surface": "#1D222B",
             "surface_alt": "#222833",
+            "sidebar_bg": "#151921",
             "text": "#E6EDF6",
             "muted": "#9AA8BC",
             "shadow_dark": "#13171E",
@@ -99,6 +100,7 @@ def apply_theme_css(night_mode: bool) -> None:
             "bg": "#f8fae8",
             "surface": "#f8fae8",
             "surface_alt": "#eef1da",
+            "sidebar_bg": "#e6ead0",
             "text": "#111827",
             "muted": "#4B5563",
             "shadow_dark": "#d4d7c2",
@@ -118,9 +120,12 @@ def apply_theme_css(night_mode: bool) -> None:
             color: {p["text"]} !important;
         }}
         [data-testid="stSidebar"] {{
-            background-color: {p["surface"]} !important;
+            background-color: {p["sidebar_bg"]} !important;
             border-right: none !important;
             box-shadow: 6px 0 18px {p["shadow_dark"]} !important;
+        }}
+        [data-testid="stSidebar"] > div:first-child {{
+            background-color: transparent !important;
         }}
         .stApp h1, .stApp h2, .stApp h3, .stApp h4,
         .stApp p, .stApp li, .stApp label, .stApp span,

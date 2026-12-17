@@ -8,6 +8,14 @@ No LLMs, no external embedding models, and no re-rankers (`/v1/rerank`) are used
 
 ---
 
+## Application Preview
+
+![AdhikaarAI UI](UI1.png)
+
+![AdhikaarAI UI - Authority Routing & Key Rights](UI-2.png)
+
+---
+
 ## Key Capabilities
 
 1. **Cross-Lingual Semantic Legal Search**: Query in any scheduled Indian language or Hinglish (`is_query=True` with retrieval instruction) against an English corpus of **450 legal records** (150 Indian statutory & legal Q&A records + 300 Indian court judgments, 100% sourced from Hugging Face) embedded as raw passages (`is_query=False`).
@@ -32,6 +40,8 @@ adhikaar-ai/
 ├── .env.example
 ├── .gitignore
 ├── README.md
+├── UI1.png
+├── UI-2.png
 ├── requirements.txt
 ├── extra/
 ├── src/
