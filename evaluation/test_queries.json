@@ -1,6 +1,7 @@
 [
   {
     "id": "q01",
+    "tier": "Tier 1: Standard",
     "language": "Hindi",
     "query": "रियल एस्टेट (विनियमन और विकास) अधिनियम, 2016 (RERA) के प्रावधानों की व्याख्या क्या है और घर खरीदारों की शिकायतें कैसे हल होती हैं?",
     "expected_id": "hf_statute_031",
@@ -8,6 +9,7 @@
   },
   {
     "id": "q02",
+    "tier": "Tier 1: Standard",
     "language": "Tamil",
     "query": "நுகர்வோர் பாதுகாப்பு சட்டம் 2019-ன் முக்கிய விதிகள் மற்றும் மாவட்ட நுகர்வோர் குறைதீர் ஆணையத்தின் மூலம் புகார் தீர்வு முறை என்ன?",
     "expected_id": "hf_statute_003",
@@ -15,6 +17,7 @@
   },
   {
     "id": "q03",
+    "tier": "Tier 1: Standard",
     "language": "Marathi",
     "query": "ऑनलाइन छळ आणि सायबरबुलिंगची शिकार झाल्यावर IT कायदा 2000 अंतर्गत सायबर सेल किंवा पोलिसांकडे तक्रार कशी दाखल करावी?",
     "expected_id": "hf_statute_071",
@@ -22,6 +25,7 @@
   },
   {
     "id": "q04",
+    "tier": "Tier 1: Standard",
     "language": "Bengali",
     "query": "তথ্য অধিকার আইন ২০০৫ (RTI Act) নাগরিকদের কীভাবে সরকারি কর্তৃপক্ষের কাছ থেকে তথ্য চাওয়ার ক্ষমতা দেয় এবং এর প্রভাব কী?",
     "expected_id": "hf_statute_122",
@@ -29,6 +33,7 @@
   },
   {
     "id": "q05",
+    "tier": "Tier 1: Standard",
     "language": "Hinglish",
     "query": "India mein employment contract ke non-compete clauses job chhodne ke baad legally enforceable hote hain ya void?",
     "expected_id": "hf_statute_092",
@@ -36,6 +41,7 @@
   },
   {
     "id": "q06",
+    "tier": "Tier 1: Standard",
     "language": "English",
     "query": "Can a tenant sue a landlord under the Indian Rent Control Act for failure to provide basic amenities in a rented property?",
     "expected_id": "hf_statute_050",
@@ -43,6 +49,7 @@
   },
   {
     "id": "q07",
+    "tier": "Tier 1: Standard",
     "language": "Hindi",
     "query": "माल विक्रय अधिनियम, 1930 के तहत विक्रेता की यह गारंटी कि माल किसी तीसरे पक्ष के भार से मुक्त है, उसका क्या अर्थ है?",
     "expected_id": "hf_statute_004",
@@ -50,6 +57,7 @@
   },
   {
     "id": "q08",
+    "tier": "Tier 1: Standard",
     "language": "Telugu",
     "query": "భారతదేశంలో డ్రాఫ్ట్ లేబర్ కోడ్స్ ద్వారా కనీస వేతనాలు, సామాజిక భద్రత మరియు పారిశ్రామిక సంబంధాలలో ప్రతిపాదించిన మార్పులు ఏమిటి?",
     "expected_id": "hf_statute_091",
@@ -57,6 +65,7 @@
   },
   {
     "id": "q09",
+    "tier": "Tier 1: Standard",
     "language": "Gujarati",
     "query": "સંમતિ વિના ખાનગી અથવા અંતરંગ ફોટા શેર કરવા એ IT એક્ટ 2000 હેઠળ સાયબર ગુનો ગણાય છે?",
     "expected_id": "hf_statute_063",
@@ -64,6 +73,7 @@
   },
   {
     "id": "q10",
+    "tier": "Tier 1: Standard",
     "language": "Hindi",
     "query": "भारत में जनहित याचिका (PIL) दायर करके आम तौर पर किस प्रकार की राहत और समाधान मांगे जाते हैं?",
     "expected_id": "hf_statute_138",
@@ -71,6 +81,7 @@
   },
   {
     "id": "q11",
+    "tier": "Tier 1: Standard",
     "language": "Kannada",
     "query": "ಭಾರತೀಯ ಕಾನೂನಿನ ಅಡಿಯಲ್ಲಿ ಬಾಡಿಗೆ ಅಥವಾ ಲೀಸ್ ಒಪ್ಪಂದದಲ್ಲಿ ಮಾಲೀಕರ ಲಿಖಿತ ಅನುಮತಿಯಿಲ್ಲದೆ ಉಪ-ಬಾಡಿಗೆಗೆ (sublet) ನೀಡಬಾರದು ಎಂಬ ಷರತ್ತಿನ ಅರ್ಥವೇನು?",
     "expected_id": "hf_statute_051",
@@ -78,6 +89,7 @@
   },
   {
     "id": "q12",
+    "tier": "Tier 1: Standard",
     "language": "Malayalam",
     "query": "ജോലിസ്ഥലത്ത് സ്ത്രീയുടെ അന്തസ്സിനെ അപമാനിക്കുന്ന അധിക്ഷേപകരമായ പരാമർശങ്ങൾക്കെതിരെ ഐപിസി സെക്ഷൻ 509 പ്രയോഗിക്കാൻ കഴിയുമോ?",
     "expected_id": "hf_statute_108",
@@ -85,6 +97,7 @@
   },
   {
     "id": "q13",
+    "tier": "Tier 1: Standard",
     "language": "Punjabi",
     "query": "ਭਾਰਤ ਵਿੱਚ ਮੌਲਿਕ ਜਾਂ ਕਾਨੂੰਨੀ ਅਧਿਕਾਰਾਂ ਦੀ ਉਲੰਘਣਾ ਹੋਣ ਤੇ ਰਿਟ ਪਟੀਸ਼ਨ (Writ Petition) ਕਦੋਂ ਦਾਇਰ ਕੀਤੀ ਜਾਣੀ ਚਾਹੀਦੀ ਹੈ?",
     "expected_id": "hf_statute_128",
@@ -92,6 +105,7 @@
   },
   {
     "id": "q14",
+    "tier": "Tier 1: Standard",
     "language": "Hinglish",
     "query": "IT Act 2000 ke under computer hacking karne par kitni jail ki saza aur kitna jurmana (penalty) lag sakta hai?",
     "expected_id": "hf_statute_088",
@@ -99,6 +113,7 @@
   },
   {
     "id": "q15",
+    "tier": "Tier 1: Standard",
     "language": "English",
     "query": "Does unauthorized access to a woman's personal online accounts or electronic devices lead to legal action under the IT Act 2000?",
     "expected_id": "hf_statute_079",
@@ -106,6 +121,7 @@
   },
   {
     "id": "q16",
+    "tier": "Tier 1: Standard",
     "language": "Marathi",
     "query": "भारतातील प्रशासकीय कायद्यात नैसर्गिक न्यायाची तत्त्वे (Principles of Natural Justice) काय आहेत आणि ती का महत्त्वाची आहेत?",
     "expected_id": "hf_statute_125",
@@ -113,6 +129,7 @@
   },
   {
     "id": "q17",
+    "tier": "Tier 1: Standard",
     "language": "Bengali",
     "query": "ভারতের সংবিধান অনুযায়ী আইনি কর্তৃত্ব ছাড়া কোনো ব্যক্তিকে তার সম্পত্তি থেকে বঞ্চিত না করার নিয়ম কী?",
     "expected_id": "hf_statute_053",
@@ -120,6 +137,7 @@
   },
   {
     "id": "q18",
+    "tier": "Tier 1: Standard",
     "language": "Tamil",
     "query": "ஐபிசி பிரிவு 354A-ன் கீழ் பாலியல் துன்புறுத்தல் குற்றத்திற்கான தண்டனை என்ன?",
     "expected_id": "hf_statute_095",
@@ -127,6 +145,7 @@
   },
   {
     "id": "q19",
+    "tier": "Tier 1: Standard",
     "language": "Hindi",
     "query": "भारतीय दंड संहिता की धारा 420 के तहत धोखाधड़ी और बेईमानी से संपत्ति की सुपुर्दगी कराने के बारे में क्या नियम हैं?",
     "expected_id": "hf_statute_007",
@@ -134,9 +153,250 @@
   },
   {
     "id": "q20",
+    "tier": "Tier 1: Standard",
     "language": "English",
     "query": "Are oral contracts enforceable under the Indian Contract Act, 1872 and what are the challenges in proving them?",
     "expected_id": "hf_statute_024",
     "expected_authority": "Consumer Court"
+  },
+  {
+    "id": "q21",
+    "tier": "Tier 2: Noisy/Colloquial",
+    "language": "English",
+    "query": "wife facing domestic voilence and harasment by husband relatives after marriage, can she file under section 509?",
+    "expected_id": "hf_statute_112",
+    "expected_authority": "Labor & Employment"
+  },
+  {
+    "id": "q22",
+    "tier": "Tier 2: Noisy/Colloquial",
+    "language": "Hinglish",
+    "query": "flight comany ne bina btaye cancel kr diya aur refund bhi nahi de rahi, consumr protection act 2019 mein kya rule hai?",
+    "expected_id": "hf_statute_003",
+    "expected_authority": "Consumer Court"
+  },
+  {
+    "id": "q23",
+    "tier": "Tier 2: Noisy/Colloquial",
+    "language": "Hindi",
+    "query": "ऑनलाइन किसी ने मेरी फर्जी सोशल मीडिया प्रोफाइल बना ली है और बदनाम कर रहा है, आईटी एक्ट में क्या कार्रवाई होगी?",
+    "expected_id": "hf_statute_061",
+    "expected_authority": "Cyber Crime"
+  },
+  {
+    "id": "q24",
+    "tier": "Tier 2: Noisy/Colloquial",
+    "language": "Marathi",
+    "query": "माझ्या ओळखीच्या व्यक्तीने विश्वासाने ठेवलेले पैसे स्वतःसाठी वापरले आणि परत देत नाही, कलम 405 criminal breach of trust काय सांगते?",
+    "expected_id": "hf_statute_019",
+    "expected_authority": "Consumer Court"
+  },
+  {
+    "id": "q25",
+    "tier": "Tier 2: Noisy/Colloquial",
+    "language": "Tamil",
+    "query": "பில்டர் பிளாட் தர லேட் பண்றாங்க, ரெரா சட்டம் (RERA 2016) ரியல் எஸ்டேட் டெவலப்பர்களுக்கு என்ன விதிமுறை வச்சிருக்கு?",
+    "expected_id": "hf_statute_032",
+    "expected_authority": "RERA Housing"
+  },
+  {
+    "id": "q26",
+    "tier": "Tier 2: Noisy/Colloquial",
+    "language": "Bengali",
+    "query": "সরকারি অফিস থেকে তথ্য পেতে খুব সহজ ভাষায় আরটিআই (RTI) নিয়মটা কী, আর কোন কোন তথ্য গোপন রাখা যায়?",
+    "expected_id": "hf_statute_121",
+    "expected_authority": "RTI & Civic"
+  },
+  {
+    "id": "q27",
+    "tier": "Tier 2: Noisy/Colloquial",
+    "language": "Telugu",
+    "query": "బస్ స్టాండ్ లో లేదా పబ్లిక్ ప్లేస్ లో ఆడవాళ్ళను ఈవ్ టీజింగ్ చేసి అసభ్యంగా కామెంట్లు చేస్తే సెక్షన్ 509 కింద ఏం చర్య ఉంటుంది?",
+    "expected_id": "hf_statute_113",
+    "expected_authority": "Labor & Employment"
+  },
+  {
+    "id": "q28",
+    "tier": "Tier 2: Noisy/Colloquial",
+    "language": "Gujarati",
+    "query": "કોઈ અજાણ્યો વ્યક્તિ મારા ઘરમાં ગેરકાયદેસર ઘૂસી જાય અને નીકળવાની ના પાડે તો હાઉસ ટ્રેસપાસ (Section 442) શું કહે છે?",
+    "expected_id": "hf_statute_059",
+    "expected_authority": "RERA Housing"
+  },
+  {
+    "id": "q29",
+    "tier": "Tier 2: Noisy/Colloquial",
+    "language": "Hinglish",
+    "query": "agr kisi ladki ko cyber crime ki report krni ho toh kya wo apna naam gupt anonymity rakh skti hai IT act mein?",
+    "expected_id": "hf_statute_087",
+    "expected_authority": "Cyber Crime"
+  },
+  {
+    "id": "q30",
+    "tier": "Tier 2: Noisy/Colloquial",
+    "language": "English",
+    "query": "compny firing employye after poor performance warnings, how to draft a proper terminaton notice under indian law?",
+    "expected_id": "hf_statute_093",
+    "expected_authority": "Labor & Employment"
+  },
+  {
+    "id": "q31",
+    "tier": "Tier 2: Noisy/Colloquial",
+    "language": "Hindi",
+    "query": "ठेकेदार ने काम का कॉन्ट्रैक्ट तोड़ दिया है, उसे breach of contract का कानूनी नोटिस भेजने में क्या-क्या लिखना होता है?",
+    "expected_id": "hf_statute_006",
+    "expected_authority": "Consumer Court"
+  },
+  {
+    "id": "q32",
+    "tier": "Tier 2: Noisy/Colloquial",
+    "language": "Marathi",
+    "query": "न्यायालयात हक्कांसाठी रिट याचिका (writ petition) दाखल करण्याची नेमकी प्रक्रिया काय आहे, आधी नोटीस पाठवावी लागते का?",
+    "expected_id": "hf_statute_129",
+    "expected_authority": "RTI & Civic"
+  },
+  {
+    "id": "q33",
+    "tier": "Tier 2: Noisy/Colloquial",
+    "language": "Hinglish",
+    "query": "agar koi hacker mera computer ya server bina permission hack kr le toh IT Act 2000 me kitni saza or fine lagta hai?",
+    "expected_id": "hf_statute_088",
+    "expected_authority": "Cyber Crime"
+  },
+  {
+    "id": "q34",
+    "tier": "Tier 2: Noisy/Colloquial",
+    "language": "English",
+    "query": "acid attck survivor needs free medical treatmnt and compensaton in india, what legal rights does she have?",
+    "expected_id": "hf_statute_018",
+    "expected_authority": "Consumer Court"
+  },
+  {
+    "id": "q35",
+    "tier": "Tier 2: Noisy/Colloquial",
+    "language": "Hindi",
+    "query": "घर मालिक किरायेदार को पानी-बिजली जैसी बुनियादी सुविधाएं नहीं दे रहा है, किरायेदार रेंट कंट्रोल कानून में केस कर सकता है?",
+    "expected_id": "hf_statute_050",
+    "expected_authority": "RERA Housing"
+  },
+  {
+    "id": "q36",
+    "tier": "Tier 3: Court Precedents",
+    "language": "English",
+    "query": "Can municipal property tax under Section 212 of the City of Bombay Municipal Act be deducted as an annual charge when computing property income tax?",
+    "expected_id": "case_0001",
+    "expected_authority": "RTI & Civic"
+  },
+  {
+    "id": "q37",
+    "tier": "Tier 3: Court Precedents",
+    "language": "Hindi",
+    "query": "क्या मौलिक अधिकारों के उल्लंघन से सुरक्षा पाने के लिए कोई नागरिक पहले हाईकोर्ट गए बिना सीधे सुप्रीम कोर्ट में आवेदन कर सकता है?",
+    "expected_id": "case_0004",
+    "expected_authority": "RTI & Civic"
+  },
+  {
+    "id": "q38",
+    "tier": "Tier 3: Court Precedents",
+    "language": "English",
+    "query": "Commission agents bought cloth goods and stored them in a Bombay godown waiting for a government dispatch permit when a massive harbour explosion destroyed the stock.",
+    "expected_id": "case_0017",
+    "expected_authority": "Consumer Court"
+  },
+  {
+    "id": "q39",
+    "tier": "Tier 3: Court Precedents",
+    "language": "Hinglish",
+    "query": "Bihar Buildings Lease Rent and Eviction Control Act ke under kya Controller ko non-payment of rent aur tenant eviction decide karne ki poori jurisdiction hai?",
+    "expected_id": "case_0026",
+    "expected_authority": "RERA Housing"
+  },
+  {
+    "id": "q40",
+    "tier": "Tier 3: Court Precedents",
+    "language": "Punjabi",
+    "query": "ਪੰਜਾਬ ਟਰੇਡ ਐਂਪਲਾਈਜ਼ ਐਕਟ 1940 ਦੇ ਤਹਿਤ ਹਰ ਦੁਕਾਨ ਨੂੰ ਹਫ਼ਤੇ ਵਿੱਚ ਇੱਕ ਦਿਨ ਬੰਦ (close day) ਰੱਖਣ ਅਤੇ ਅਧਿਕਾਰੀ ਨੂੰ ਦੱਸਣ ਦਾ ਕੀ ਨਿਯਮ ਸੀ?",
+    "expected_id": "case_0041",
+    "expected_authority": "Labor & Employment"
+  },
+  {
+    "id": "q41",
+    "tier": "Tier 3: Court Precedents",
+    "language": "Marathi",
+    "query": "मालमत्ता हस्तांतरण कायद्याच्या कलम 106 नुसार ताबा आणि भाडे स्वीकारण्यावरून कायदेशीररीत्या गृहीत धरलेल्या भाडेकराराला (implied lease) देखील हे नियम लागू होतात का?",
+    "expected_id": "case_0051",
+    "expected_authority": "RERA Housing"
+  },
+  {
+    "id": "q42",
+    "tier": "Tier 3: Court Precedents",
+    "language": "Tamil",
+    "query": "மதராஸ் கடைகள் மற்றும் நிறுவனங்கள் சட்டம் 1947-ன் கீழ் தொழிலாளர் ஆணையர் (Labour Commissioner) வழங்கிய முடிவை உயர் நீதிமன்றம் ரத்து செய்ய முடியுமா?",
+    "expected_id": "case_0075",
+    "expected_authority": "Labor & Employment"
+  },
+  {
+    "id": "q43",
+    "tier": "Tier 3: Court Precedents",
+    "language": "Hindi",
+    "query": "क्या बॉम्बे रेंट कंट्रोल एक्ट 1947 की धारा 4 की छूट केवल सरकार और उसके किराएदार के बीच लागू होती है या सरकारी किराएदार और सब-लेसी के बीच भी?",
+    "expected_id": "case_0107",
+    "expected_authority": "RERA Housing"
+  },
+  {
+    "id": "q44",
+    "tier": "Tier 3: Court Precedents",
+    "language": "Hindi",
+    "query": "दमोह नगर पालिका अध्यक्ष पद के चुनाव में पुराने फॉर्म में जाति लिखने और नए नियम के अनुसार व्यवसाय न लिखने पर नामांकन पत्र रद्द करने का मामला क्या था?",
+    "expected_id": "case_0119",
+    "expected_authority": "RTI & Civic"
+  },
+  {
+    "id": "q45",
+    "tier": "Tier 3: Court Precedents",
+    "language": "Bengali",
+    "query": "খাজনা বা ভাড়া বাড়ানো হলেই কি কোনো প্রজার স্থায়ী দখলদারি স্বত্ব (permanency of tenure) বাতিল হয়ে যায়?",
+    "expected_id": "case_0131",
+    "expected_authority": "RERA Housing"
+  },
+  {
+    "id": "q46",
+    "tier": "Tier 3: Court Precedents",
+    "language": "English",
+    "query": "When an industrial tribunal appointed for a fixed duration expires with pending disputes unresolved, can the government form a new tribunal to decide those pending references?",
+    "expected_id": "case_0179",
+    "expected_authority": "Labor & Employment"
+  },
+  {
+    "id": "q47",
+    "tier": "Tier 3: Court Precedents",
+    "language": "Gujarati",
+    "query": "લીઝ ડીડમાં મકાનમાલિકની લેખિત મંજૂરી વગર જગ્યા ટ્રાન્સફર ન કરવાની શરત હોય ત્યારે પ્રતિષ્ઠિત વ્યક્તિ માટે મંજૂરી વ્યાજબી કારણ વગર રોકી શકાય?",
+    "expected_id": "case_0185",
+    "expected_authority": "RERA Housing"
+  },
+  {
+    "id": "q48",
+    "tier": "Tier 3: Court Precedents",
+    "language": "Hindi",
+    "query": "क्या माल की आपूर्ति करने का अनुबंध माल की डिलीवरी होते ही समाप्त हो जाता है या पूरा भुगतान होने और दोनों पक्षों के दायित्व पूरे होने तक जारी रहता है?",
+    "expected_id": "case_0215",
+    "expected_authority": "Consumer Court"
+  },
+  {
+    "id": "q49",
+    "tier": "Tier 3: Court Precedents",
+    "language": "Marathi",
+    "query": "भाडेकरूकडून मानक भाड्याव्यतिरिक्त कोणताही दंड, प्रीमियम किंवा ठेव रक्कम स्वीकारणे बॉम्बे रेंट कंट्रोल कायद्याच्या कलम 18(1) अंतर्गत गुन्हा आहे का?",
+    "expected_id": "case_0245",
+    "expected_authority": "RERA Housing"
+  },
+  {
+    "id": "q50",
+    "tier": "Tier 3: Court Precedents",
+    "language": "Tamil",
+    "query": "குறைந்தபட்ச ஊதியச் சட்டம் 1948 பிரிவு 3, 4 மற்றும் 5-ன் கீழ் தொழிலாளர்களுக்கு குறைந்தபட்ச சம்பளம் நிர்ணயிக்க அரசுக்கு அதிகாரம் உள்ளதா, அதைத் தர மறுப்பது குற்றமா?",
+    "expected_id": "case_0263",
+    "expected_authority": "Labor & Employment"
   }
 ]

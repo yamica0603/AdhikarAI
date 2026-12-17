@@ -29,6 +29,7 @@ No LLMs, no external embedding models, and no re-rankers (`/v1/rerank`) are used
    - 6 one-click multilingual sample queries (Hindi, Tamil, Marathi, Bengali, Hinglish, English)
    - Recommended Forum/Authority tag + anchor confidence scores
    - Similarity confidence scores per result
+   - **Confidence Threshold Guardrail (`0.50`)**: Pure NumPy check (`max_anchor_score < 0.48` and `top_record_similarity < 0.50`, zero extra API calls) that warns on out-of-scope non-legal queries with an optional toggle to inspect raw matches anyway
    - **Find Similar Cases** button per result using pure in-memory item-to-item dot product
 
 ---
@@ -56,8 +57,8 @@ adhikaar-ai/
 │       ├── anchors.npy      # (5, 2048) L2-normalized authority anchor vectors
 │       └── anchors_meta.json
 └── evaluation/
-    ├── test_queries.json    # 20 cross-lingual queries with ground-truth IDs & authorities
-    ├── evaluate.py          # Computes Recall@1, Recall@3, MRR, Authority Acc, Latency
+    ├── test_queries.json    # 50 stratified cross-lingual queries with ground-truth IDs
+    ├── evaluate.py          # Computes Recall@1, Recall@3, Recall@5, MRR, Authority Acc, Latency
     └── results.md           # Generated evaluation report
 ```
 
@@ -109,17 +110,28 @@ Every single record in `src/data/records.json` (450 records total) is sourced di
 
 ## Evaluation Results Summary
 
-Evaluated across **20 cross-lingual queries** spanning 11 Indian languages + Hinglish + English over the 450-record 100% Hugging Face index (see [`evaluation/results.md`](evaluation/results.md) for the full breakdown):
+Evaluated across **50 stratified cross-lingual queries** spanning 11 Indian languages + Hinglish + English over the 450-record 100% Hugging Face index (see [`evaluation/results.md`](evaluation/results.md) for the full per-query breakdown):
+
+### Overall Summary (50 Queries)
 
 | Metric | Result |
 | :--- | :--- |
-| **Recall@1** | **100.0%** (20/20) |
-| **Recall@3** | **100.0%** (20/20) |
-| **MRR (Mean Reciprocal Rank)** | **1.0000** |
-| **Authority Routing Accuracy** | **80.0%** (16/20) |
-| **Mean Query Latency** | **2286.8 ms** |
-| **Median (p50) Query Latency** | **1955.1 ms** |
-| **p95 Query Latency** | **4427.0 ms** |
+| **Recall@1** | **92.0%** (46/50) |
+| **Recall@3** | **100.0%** (50/50) |
+| **Recall@5** | **100.0%** (50/50) |
+| **MRR (Mean Reciprocal Rank)** | **0.9533** |
+| **Authority Routing Accuracy** | **78.0%** (39/50) |
+| **Mean Query Latency** | **1307.4 ms** |
+| **Median (p50) Query Latency** | **1244.5 ms** |
+| **p95 Query Latency** | **1932.8 ms** |
+
+### Tier-by-Tier Breakdown
+
+| Tier | Queries | Recall@1 | Recall@3 | Recall@5 | MRR | Authority Acc | Mean Latency (ms) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Tier 1: Standard | 20 | 100.0% (20/20) | 100.0% (20/20) | 100.0% (20/20) | 1.0000 | 80.0% (16/20) | 1221.8 |
+| Tier 2: Noisy/Colloquial | 15 | 86.7% (13/15) | 100.0% (15/15) | 100.0% (15/15) | 0.9222 | 80.0% (12/15) | 1292.5 |
+| Tier 3: Court Precedents | 15 | 86.7% (13/15) | 100.0% (15/15) | 100.0% (15/15) | 0.9222 | 73.3% (11/15) | 1436.3 |
 
 ---
 
@@ -133,4 +145,4 @@ AdhikaarAI makes **only** embedding calls to **Param 2 Embedding (`param2-embedd
 | `src/build_index.py` | `build_index` (`embedder.embed(record_texts, is_query=False, ...)`) | `POST $BHARATGEN_API_URL` (`/v1/embeddings`) | `param2-embedding`, `is_query=False` | Offline indexing of the 450 legal records into `src/data/embeddings.npy` |
 | `src/build_index.py` | `build_index` (`embedder.embed(anchor_texts, is_query=False, ...)`) | `POST $BHARATGEN_API_URL` (`/v1/embeddings`) | `param2-embedding`, `is_query=False` | Offline embedding of the 5 Authority Routing anchors into `src/data/anchors.npy` |
 | `src/app.py` | `embed_query_cached` (`_embedder.embed(query, is_query=True, ...)`) | `POST $BHARATGEN_API_URL` (`/v1/embeddings`) | `param2-embedding`, `is_query=True` | Live embedding of the user's cross-lingual query (Find Similar Cases uses in-memory dot product with 0 API calls) |
-| `evaluation/evaluate.py` | `run_evaluation` (`embedder.embed(item["query"], is_query=True, ...)`) | `POST $BHARATGEN_API_URL` (`/v1/embeddings`) | `param2-embedding`, `is_query=True` | Evaluation embedding of the 20 test queries in `evaluation/test_queries.json` |
+| `evaluation/evaluate.py` | `run_evaluation` (`embedder.embed(item["query"], is_query=True, ...)`) | `POST $BHARATGEN_API_URL` (`/v1/embeddings`) | `param2-embedding`, `is_query=True` | Evaluation embedding of the 50 test queries in `evaluation/test_queries.json` |

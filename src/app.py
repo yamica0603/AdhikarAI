@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -22,6 +23,7 @@ RECORDS_PATH = DATA_DIR / "records.json"
 EMBEDDINGS_PATH = DATA_DIR / "embeddings.npy"
 ANCHORS_PATH = DATA_DIR / "anchors.npy"
 ANCHORS_META_PATH = DATA_DIR / "anchors_meta.json"
+EVAL_RESULTS_PATH = ROOT_DIR / "evaluation" / "results.md"
 
 SAMPLE_QUERIES: List[Tuple[str, str]] = [
     (
@@ -50,6 +52,62 @@ SAMPLE_QUERIES: List[Tuple[str, str]] = [
     ),
 ]
 
+MARATHI_MARKERS = (
+    "आहे",
+    "आहेत",
+    "नाही",
+    "माझे",
+    "माझ्या",
+    "माझी",
+    "मला",
+    "केले",
+    "केली",
+    "परत",
+    "तक्रार",
+    "फ्लॅट",
+    "पैसे",
+)
+
+REGIONAL_LANG_NAMES: Dict[str, str] = {
+    "hi": "हिन्दी / Hindi",
+    "mr": "मराठी / Marathi",
+    "ta": "தமிழ் / Tamil",
+    "bn": "বাংলা / Bengali",
+}
+
+REGIONAL_PILL_TO_CODE: Dict[str, str] = {
+    "हिन्दी": "hi",
+    "मराठी": "mr",
+    "தமிழ்": "ta",
+    "বাংলা": "bn",
+}
+
+RIGHTS_HEADERS: Dict[str, str] = {
+    "hi": "🛡️ आपके मुख्य अधिकार (सरल शब्दों में)",
+    "mr": "🛡️ तुमचे मुख्य हक्क (सोप्या शब्दांत)",
+    "ta": "🛡️ உங்கள் முக்கிய உரிமைகள் (எளிய தமிழில்)",
+    "bn": "🛡️ আপনার মূল অধিকার (সহজ ভাষায়)",
+    "en": "🛡️ Your Key Rights (In Simple Words)",
+}
+
+
+def detect_query_language(text: str) -> str:
+    """Detect Indian query language from Unicode script ranges (zero API calls)."""
+    has_devanagari = False
+    for ch in text:
+        code = ord(ch)
+        if 0x0B80 <= code <= 0x0BFF:
+            return "ta"
+        if 0x0980 <= code <= 0x09FF:
+            return "bn"
+        if 0x0900 <= code <= 0x097F:
+            has_devanagari = True
+    if has_devanagari:
+        if any(marker in text for marker in MARATHI_MARKERS):
+            return "mr"
+        return "hi"
+    return "en"
+
 
 @st.cache_resource(show_spinner="Loading AdhikaarAI legal index...")
 def load_assets() -> Tuple[
@@ -67,6 +125,40 @@ def load_assets() -> Tuple[
     anchors = np.load(ANCHORS_PATH)
     embedder = Param2Embedder()
     return records, embeddings, anchors, anchors_meta, embedder
+
+
+@st.cache_data(show_spinner=False)
+def load_eval_metrics() -> Dict[str, str]:
+    """Read summary metrics from evaluation/results.md so sidebar stays in sync."""
+    defaults = {
+        "Query Count": "50",
+        "Recall@1": "92.0%",
+        "Recall@3": "100.0%",
+        "Recall@5": "100.0%",
+        "MRR": "0.9533",
+        "Authority Acc": "78.0%",
+        "Mean Latency": "1307.4 ms",
+        "Median Latency": "1244.5 ms",
+    }
+    if not EVAL_RESULTS_PATH.exists():
+        return defaults
+    text = EVAL_RESULTS_PATH.read_text(encoding="utf-8")
+    patterns = {
+        "Query Count": r"\*\*Test Queries\*\*:\s*(\d+)",
+        "Recall@1": r"\*\*Recall@1\*\*\s*\|\s*\*\*([^*]+)\*\*",
+        "Recall@3": r"\*\*Recall@3\*\*\s*\|\s*\*\*([^*]+)\*\*",
+        "Recall@5": r"\*\*Recall@5\*\*\s*\|\s*\*\*([^*]+)\*\*",
+        "MRR": r"\*\*MRR \(Mean Reciprocal Rank\)\*\*\s*\|\s*\*\*([^*]+)\*\*",
+        "Authority Acc": r"\*\*Authority Routing Accuracy\*\*\s*\|\s*\*\*([^*]+)\*\*",
+        "Mean Latency": r"\*\*Mean Query Latency\*\*\s*\|\s*\*\*([^*]+)\*\*",
+        "Median Latency": r"\*\*Median \(p50\) Latency\*\*\s*\|\s*\*\*([^*]+)\*\*",
+    }
+    parsed = dict(defaults)
+    for key, pat in patterns.items():
+        m = re.search(pat, text)
+        if m:
+            parsed[key] = m.group(1).strip()
+    return parsed
 
 
 @st.cache_data(show_spinner=False)
@@ -189,8 +281,7 @@ def apply_theme_css(night_mode: bool) -> None:
 
         /* Tactile Raised Pillow Buttons */
         .stButton > button[kind="secondary"],
-        [data-testid="stLinkButton"] a,
-        [data-testid="stExpander"] details {{
+        [data-testid="stLinkButton"] a {{
             background-color: {p["surface"]} !important;
             color: {p["text"]} !important;
             border: 1px solid {p["rim"]} !important;
@@ -207,6 +298,37 @@ def apply_theme_css(night_mode: bool) -> None:
         [data-testid="stLinkButton"] a:active {{
             transform: translateY(0px);
             box-shadow: inset 4px 4px 8px {p["shadow_dark"]}, inset -4px -4px 8px {p["shadow_light"]} !important;
+        }}
+
+        /* Expander (All States: Closed, Hover, Focus, Active, Open) */
+        [data-testid="stExpander"],
+        [data-testid="stExpander"] details,
+        [data-testid="stExpander"] details[open] {{
+            background-color: {p["surface"]} !important;
+            color: {p["text"]} !important;
+            border: 1px solid {p["rim"]} !important;
+            border-radius: 14px !important;
+            box-shadow: 5px 5px 10px {p["shadow_dark"]}, -5px -5px 10px {p["shadow_light"]} !important;
+            overflow: hidden !important;
+        }}
+        [data-testid="stExpander"] summary,
+        [data-testid="stExpander"] summary:hover,
+        [data-testid="stExpander"] summary:focus,
+        [data-testid="stExpander"] summary:focus-visible,
+        [data-testid="stExpander"] summary:active,
+        [data-testid="stExpander"] details[open] > summary {{
+            background-color: {p["surface_alt"]} !important;
+            color: {p["text"]} !important;
+            outline: none !important;
+        }}
+        [data-testid="stExpander"] summary svg,
+        [data-testid="stExpander"] summary span {{
+            color: {p["text"]} !important;
+            fill: {p["text"]} !important;
+        }}
+        [data-testid="stExpanderDetails"] {{
+            background-color: {p["surface"]} !important;
+            color: {p["text"]} !important;
         }}
 
         /* Primary Accent CTA Pill */
@@ -291,6 +413,95 @@ def render_result_card(
                 st.rerun()
 
 
+def render_search_results(
+    active_query: str,
+    best_anchor: Dict[str, Any],
+    best_anchor_idx: int,
+    anchor_scores: np.ndarray,
+    anchors_meta: List[Dict[str, Any]],
+    records: List[Dict[str, str]],
+    doc_scores: np.ndarray,
+    top_indices: List[int],
+    api_ms: float,
+    search_ms: float,
+) -> None:
+    """Render Recommended Forum banner, localized Key Rights card, and matching records."""
+    with st.container(border=True, key="authority_card"):
+        a_col1, a_col2 = st.columns([3, 1])
+        with a_col1:
+            st.markdown(f"### Recommended Forum / Authority: `{best_anchor['name']}`")
+            st.write(f"**Where to file:** {best_anchor['forum']}")
+            st.link_button("Visit Official Portal ↗", best_anchor["portal"])
+        with a_col2:
+            st.metric("Anchor Confidence", f"{float(anchor_scores[best_anchor_idx]):.3f}")
+            st.caption(f"Query embed: {api_ms:.0f} ms · Vector search: {search_ms:.1f} ms")
+
+        with st.expander("View all 5 Authority Routing scores"):
+            anchor_cols = st.columns(len(anchors_meta))
+            for idx, (col, meta) in enumerate(zip(anchor_cols, anchors_meta)):
+                with col:
+                    st.metric(meta["name"], f"{float(anchor_scores[idx]):.3f}")
+
+    raw_rights = best_anchor.get("key_rights", {})
+    if isinstance(raw_rights, dict) and raw_rights:
+        detected_lang = detect_query_language(active_query)
+        regional_option = (
+            f"Regional Language ({REGIONAL_LANG_NAMES[detected_lang]})"
+            if detected_lang != "en"
+            else "Regional Language"
+        )
+        mode_options = [regional_option, "English"]
+        if st.session_state.get("rights_last_query") != active_query:
+            st.session_state["rights_last_query"] = active_query
+            st.session_state["rights_mode_toggle"] = (
+                regional_option if detected_lang != "en" else "English"
+            )
+        elif st.session_state.get("rights_mode_toggle") not in mode_options:
+            st.session_state["rights_mode_toggle"] = (
+                regional_option if detected_lang != "en" else "English"
+            )
+
+        selected_mode = st.radio(
+            "Key Rights Language",
+            options=mode_options,
+            horizontal=True,
+            key="rights_mode_toggle",
+            label_visibility="collapsed",
+        )
+        if selected_mode == "English":
+            active_lang = "en"
+        elif detected_lang != "en":
+            active_lang = detected_lang
+        else:
+            pill_choice = st.radio(
+                "Choose Regional Language",
+                options=list(REGIONAL_PILL_TO_CODE.keys()),
+                horizontal=True,
+                key="rights_manual_lang",
+                label_visibility="collapsed",
+            )
+            active_lang = REGIONAL_PILL_TO_CODE[pill_choice]
+
+        rights_list = raw_rights.get(active_lang) or raw_rights.get("en", [])
+        header = RIGHTS_HEADERS.get(active_lang, RIGHTS_HEADERS["en"])
+        if rights_list:
+            bullets = "\n".join(f"- {right}" for right in rights_list)
+            st.info(f"#### {header}\n\n{bullets}")
+    elif isinstance(raw_rights, list) and raw_rights:
+        bullets = "\n".join(f"- {right}" for right in raw_rights)
+        st.info(f"#### {RIGHTS_HEADERS['en']}\n\n{bullets}")
+
+    st.markdown("### Top Matching Rights & Precedents")
+    for rank, rec_i in enumerate(top_indices, start=1):
+        render_result_card(
+            rank=rank,
+            rec_idx=rec_i,
+            rec=records[rec_i],
+            score=float(doc_scores[rec_i]),
+            button_prefix="sim_main",
+        )
+
+
 def main() -> None:
     st.set_page_config(
         page_title="AdhikaarAI — Cross-Lingual Legal Rights Navigator",
@@ -330,6 +541,21 @@ def main() -> None:
             "Filter corpus",
             options=["All", "Statutory Rules Only", "Court Precedents Only"],
             index=0,
+        )
+        st.divider()
+        eval_metrics = load_eval_metrics()
+        st.markdown(f"**📊 Model Evaluation ({eval_metrics['Query Count']} Queries)**")
+        m_col1, m_col2 = st.columns(2)
+        with m_col1:
+            st.metric("Recall@1", eval_metrics["Recall@1"])
+            st.metric("Recall@5", eval_metrics["Recall@5"])
+            st.metric("MRR", eval_metrics["MRR"])
+        with m_col2:
+            st.metric("Recall@3", eval_metrics["Recall@3"])
+            st.metric("Authority", eval_metrics["Authority Acc"])
+        st.caption(
+            f"p50 latency: {eval_metrics['Median Latency']} · Mean: {eval_metrics['Mean Latency']} "
+            "(Standard, Noisy/Colloquial & Court Precedents, `evaluation/results.md`)"
         )
         st.divider()
         st.caption(
@@ -444,36 +670,39 @@ def main() -> None:
     top_indices = ranked_indices[:top_k]
     search_ms = (time.perf_counter() - t_search0) * 1000.0
 
-    with st.container(border=True, key="authority_card"):
-        a_col1, a_col2 = st.columns([3, 1])
-        with a_col1:
-            st.markdown(f"### Recommended Forum / Authority: `{best_anchor['name']}`")
-            st.write(f"**Where to file:** {best_anchor['forum']}")
-            st.link_button("Visit Official Portal ↗", best_anchor["portal"])
-        with a_col2:
-            st.metric("Anchor Confidence", f"{float(anchor_scores[best_anchor_idx]):.3f}")
-            st.caption(f"Query embed: {api_ms:.0f} ms · Vector search: {search_ms:.1f} ms")
+    max_anchor_score = float(anchor_scores[best_anchor_idx])
+    top_record_similarity = float(max(doc_scores[i] for i in top_indices)) if top_indices else 0.0
+    if st.session_state.get("guardrail_last_query") != active_query:
+        st.session_state["guardrail_last_query"] = active_query
+        st.session_state["show_low_conf_matches"] = False
 
-        with st.expander("View all 5 Authority Routing scores"):
-            anchor_cols = st.columns(len(anchors_meta))
-            for idx, (col, meta) in enumerate(zip(anchor_cols, anchors_meta)):
-                with col:
-                    st.metric(meta["name"], f"{float(anchor_scores[idx]):.3f}")
-
-    key_rights = best_anchor.get("key_rights", [])
-    if key_rights:
-        bullets = "\n".join(f"- {right}" for right in key_rights)
-        st.info(f"#### 🛡️ Your Key Rights (In Simple Words)\n\n{bullets}")
-
-    st.markdown("### Top Matching Rights & Precedents")
-    for rank, rec_i in enumerate(top_indices, start=1):
-        render_result_card(
-            rank=rank,
-            rec_idx=rec_i,
-            rec=records[rec_i],
-            score=float(doc_scores[rec_i]),
-            button_prefix="sim_main",
+    if max_anchor_score < 0.48 and top_record_similarity < 0.50:
+        top_score = max(max_anchor_score, top_record_similarity)
+        st.warning(
+            "#### ⚠️ No Indian Legal or Citizen Rights Dispute Detected\n\n"
+            f"Your query does not appear to describe a legal, consumer, housing, cyber, labor, or RTI "
+            f"dispute (Confidence: {top_score:.3f} < 0.50 threshold). Please describe a specific dispute "
+            "or rights question in any Indian language or English."
         )
+        show_anyway = st.toggle(
+            "Show low-confidence matches anyway",
+            key="show_low_conf_matches",
+        )
+        if not show_anyway:
+            return
+
+    render_search_results(
+        active_query=active_query,
+        best_anchor=best_anchor,
+        best_anchor_idx=best_anchor_idx,
+        anchor_scores=anchor_scores,
+        anchors_meta=anchors_meta,
+        records=records,
+        doc_scores=doc_scores,
+        top_indices=top_indices,
+        api_ms=api_ms,
+        search_ms=search_ms,
+    )
 
 
 if __name__ == "__main__":
