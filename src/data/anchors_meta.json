@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Consumer Court",
+    "forum": "Consumer Commission (DCDRC / NCDRC) & National Consumer Helpline 1915",
+    "portal": "https://consumerhelpline.gov.in",
+    "description": "Consumer Court, District Consumer Disputes Redressal Commission (DCDRC), Consumer Protection Act 2019, defective goods, faulty mobile phone or appliance, deficient service, e-commerce order refund refusal, warranty denial, hidden bank or airline flight cancellation refund, DGCA compensation, insurance claim rejection, TRAI telecom spam or broadband refund, hospital overbilling, coaching fee refund, electricity bill dispute, MRP overcharging, and failed UPI or ATM reversal.",
+    "key_rights": [
+      "You have the right to a full refund, replacement, or repair if a product is defective or a service is cancelled/poor.",
+      "Companies cannot refuse refunds using hidden 'no return' clauses for faulty goods or cancelled services.",
+      "You can file a complaint online from home via the National Consumer Helpline (1915) without hiring a lawyer.",
+      "You can claim compensation for mental harassment and extra expenses caused by unfair trade practices."
+    ]
+  },
+  {
+    "name": "RERA Housing",
+    "forum": "State RERA Authority & Real Estate Appellate Tribunal (REAT)",
+    "portal": "https://rera.mohua.gov.in/",
+    "description": "RERA Housing, Real Estate Regulation and Development Act 2016, builder delay in flat or apartment possession, homebuyer refund with interest, monthly delay compensation, structural defects or seepage within 5 years of possession, 10 percent advance booking cap before registered Agreement for Sale, hidden carpet area reduction, occupancy certificate, parking rights, builder fund diversion, and landlord illegally withholding tenant rent security deposit.",
+    "key_rights": [
+      "You have the right to get possession of your flat on the exact date promised in your builder-buyer agreement.",
+      "If the builder delays handover, you can either withdraw and get a 100% refund with interest or claim monthly interest for every month of delay.",
+      "Builders cannot charge for 'super built-up area'—you only pay for actual RERA carpet area.",
+      "Any structural defect within 5 years of possession must be repaired by the builder free of cost within 30 days."
+    ]
+  },
+  {
+    "name": "Cyber Crime",
+    "forum": "National Cyber Crime Reporting Portal & Helpline 1930",
+    "portal": "https://cybercrime.gov.in",
+    "description": "Cyber Crime, Information Technology Act 2000 Sections 66C 66D 66E 67, online fraud, UPI phishing scam, OTP or KYC scam, digital arrest scam, fake loan or investment app, identity theft, email or social media account hacking, morphed photos, sextortion, non-consensual intimate image sharing, cyberstalking, and personal data breach.",
+    "key_rights": [
+      "You have zero liability for unauthorized UPI/bank fraud if you report it immediately (within 3 working days to your bank and 1930).",
+      "Dial 1930 immediately to freeze the fraudster's bank account before the stolen money is withdrawn.",
+      "Sharing personal photos, blackmail, or online impersonation is a punishable crime—you can file an anonymous complaint online.",
+      "Banks must reverse failed UPI/ATM debits automatically within T+1 to T+5 days or pay ₹100/day penalty."
+    ]
+  },
+  {
+    "name": "Labor & Employment",
+    "forum": "Labour Commissioner / Industrial Tribunal / ICC (POSH)",
+    "portal": "https://labour.gov.in",
+    "description": "Labor and Employment, unpaid salary or withheld full and final settlement, illegal wage deductions, Payment of Wages Act, Code on Wages, gratuity denied after 5 years of continuous service, arbitrary termination or retrenchment without notice pay under Industrial Disputes Act, provident fund EPFO dispute, and workplace sexual harassment complaint under POSH Act.",
+    "key_rights": [
+      "Your employer cannot withhold your earned salary or full-and-final settlement arbitrarily.",
+      "After 1 year of continuous service, you cannot be terminated without prior written notice (or notice pay).",
+      "Employers must deposit your PF (EPF) and ESI deductions—withholding PF after deducting it from salary is an offense.",
+      "You have the right to a safe, harassment-free workplace (POSH Act) and 26 weeks of paid maternity leave (for eligible women employees)."
+    ]
+  },
+  {
+    "name": "RTI & Civic",
+    "forum": "Public Information Officer (PIO) / CIC-SIC / CPGRAMS",
+    "portal": "https://rti.gov.in",
+    "description": "RTI and Civic, Right to Information Act 2005, seeking government records or work status from Public Information Officer within 30 days or 48 hours for life and liberty, first appeal and second appeal to Information Commission, Rs 250 per day penalty on PIO, delayed ration card, pension, birth certificate, municipal water or road grievance on CPGRAMS, and DigiLocker traffic challan disputes.",
+    "key_rights": [
+      "Any Indian citizen can demand official government records, file status, or fund usage details for just ₹10 (free for BPL cardholders).",
+      "The government office must reply within 30 days (or 48 hours if it involves life or liberty).",
+      "You do not need to give any reason for asking for information under the RTI Act.",
+      "If you get no reply or a false reply, you can file a First Appeal and penalize the officer up to ₹25,000."
+    ]
+  }
+]

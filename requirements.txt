@@ -1,0 +1,7 @@
+streamlit
+requests
+numpy
+pandas
+datasets
+python-dotenv
+scikit-learn

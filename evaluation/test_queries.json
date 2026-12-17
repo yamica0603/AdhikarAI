@@ -1,0 +1,142 @@
+[
+  {
+    "id": "q01",
+    "language": "Hindi",
+    "query": "रियल एस्टेट (विनियमन और विकास) अधिनियम, 2016 (RERA) के प्रावधानों की व्याख्या क्या है और घर खरीदारों की शिकायतें कैसे हल होती हैं?",
+    "expected_id": "hf_statute_031",
+    "expected_authority": "RERA Housing"
+  },
+  {
+    "id": "q02",
+    "language": "Tamil",
+    "query": "நுகர்வோர் பாதுகாப்பு சட்டம் 2019-ன் முக்கிய விதிகள் மற்றும் மாவட்ட நுகர்வோர் குறைதீர் ஆணையத்தின் மூலம் புகார் தீர்வு முறை என்ன?",
+    "expected_id": "hf_statute_003",
+    "expected_authority": "Consumer Court"
+  },
+  {
+    "id": "q03",
+    "language": "Marathi",
+    "query": "ऑनलाइन छळ आणि सायबरबुलिंगची शिकार झाल्यावर IT कायदा 2000 अंतर्गत सायबर सेल किंवा पोलिसांकडे तक्रार कशी दाखल करावी?",
+    "expected_id": "hf_statute_071",
+    "expected_authority": "Cyber Crime"
+  },
+  {
+    "id": "q04",
+    "language": "Bengali",
+    "query": "তথ্য অধিকার আইন ২০০৫ (RTI Act) নাগরিকদের কীভাবে সরকারি কর্তৃপক্ষের কাছ থেকে তথ্য চাওয়ার ক্ষমতা দেয় এবং এর প্রভাব কী?",
+    "expected_id": "hf_statute_122",
+    "expected_authority": "RTI & Civic"
+  },
+  {
+    "id": "q05",
+    "language": "Hinglish",
+    "query": "India mein employment contract ke non-compete clauses job chhodne ke baad legally enforceable hote hain ya void?",
+    "expected_id": "hf_statute_092",
+    "expected_authority": "Labor & Employment"
+  },
+  {
+    "id": "q06",
+    "language": "English",
+    "query": "Can a tenant sue a landlord under the Indian Rent Control Act for failure to provide basic amenities in a rented property?",
+    "expected_id": "hf_statute_050",
+    "expected_authority": "RERA Housing"
+  },
+  {
+    "id": "q07",
+    "language": "Hindi",
+    "query": "माल विक्रय अधिनियम, 1930 के तहत विक्रेता की यह गारंटी कि माल किसी तीसरे पक्ष के भार से मुक्त है, उसका क्या अर्थ है?",
+    "expected_id": "hf_statute_004",
+    "expected_authority": "Consumer Court"
+  },
+  {
+    "id": "q08",
+    "language": "Telugu",
+    "query": "భారతదేశంలో డ్రాఫ్ట్ లేబర్ కోడ్స్ ద్వారా కనీస వేతనాలు, సామాజిక భద్రత మరియు పారిశ్రామిక సంబంధాలలో ప్రతిపాదించిన మార్పులు ఏమిటి?",
+    "expected_id": "hf_statute_091",
+    "expected_authority": "Labor & Employment"
+  },
+  {
+    "id": "q09",
+    "language": "Gujarati",
+    "query": "સંમતિ વિના ખાનગી અથવા અંતરંગ ફોટા શેર કરવા એ IT એક્ટ 2000 હેઠળ સાયબર ગુનો ગણાય છે?",
+    "expected_id": "hf_statute_063",
+    "expected_authority": "Cyber Crime"
+  },
+  {
+    "id": "q10",
+    "language": "Hindi",
+    "query": "भारत में जनहित याचिका (PIL) दायर करके आम तौर पर किस प्रकार की राहत और समाधान मांगे जाते हैं?",
+    "expected_id": "hf_statute_138",
+    "expected_authority": "RTI & Civic"
+  },
+  {
+    "id": "q11",
+    "language": "Kannada",
+    "query": "ಭಾರತೀಯ ಕಾನೂನಿನ ಅಡಿಯಲ್ಲಿ ಬಾಡಿಗೆ ಅಥವಾ ಲೀಸ್ ಒಪ್ಪಂದದಲ್ಲಿ ಮಾಲೀಕರ ಲಿಖಿತ ಅನುಮತಿಯಿಲ್ಲದೆ ಉಪ-ಬಾಡಿಗೆಗೆ (sublet) ನೀಡಬಾರದು ಎಂಬ ಷರತ್ತಿನ ಅರ್ಥವೇನು?",
+    "expected_id": "hf_statute_051",
+    "expected_authority": "RERA Housing"
+  },
+  {
+    "id": "q12",
+    "language": "Malayalam",
+    "query": "ജോലിസ്ഥലത്ത് സ്ത്രീയുടെ അന്തസ്സിനെ അപമാനിക്കുന്ന അധിക്ഷേപകരമായ പരാമർശങ്ങൾക്കെതിരെ ഐപിസി സെക്ഷൻ 509 പ്രയോഗിക്കാൻ കഴിയുമോ?",
+    "expected_id": "hf_statute_108",
+    "expected_authority": "Labor & Employment"
+  },
+  {
+    "id": "q13",
+    "language": "Punjabi",
+    "query": "ਭਾਰਤ ਵਿੱਚ ਮੌਲਿਕ ਜਾਂ ਕਾਨੂੰਨੀ ਅਧਿਕਾਰਾਂ ਦੀ ਉਲੰਘਣਾ ਹੋਣ ਤੇ ਰਿਟ ਪਟੀਸ਼ਨ (Writ Petition) ਕਦੋਂ ਦਾਇਰ ਕੀਤੀ ਜਾਣੀ ਚਾਹੀਦੀ ਹੈ?",
+    "expected_id": "hf_statute_128",
+    "expected_authority": "RTI & Civic"
+  },
+  {
+    "id": "q14",
+    "language": "Hinglish",
+    "query": "IT Act 2000 ke under computer hacking karne par kitni jail ki saza aur kitna jurmana (penalty) lag sakta hai?",
+    "expected_id": "hf_statute_088",
+    "expected_authority": "Cyber Crime"
+  },
+  {
+    "id": "q15",
+    "language": "English",
+    "query": "Does unauthorized access to a woman's personal online accounts or electronic devices lead to legal action under the IT Act 2000?",
+    "expected_id": "hf_statute_079",
+    "expected_authority": "Cyber Crime"
+  },
+  {
+    "id": "q16",
+    "language": "Marathi",
+    "query": "भारतातील प्रशासकीय कायद्यात नैसर्गिक न्यायाची तत्त्वे (Principles of Natural Justice) काय आहेत आणि ती का महत्त्वाची आहेत?",
+    "expected_id": "hf_statute_125",
+    "expected_authority": "RTI & Civic"
+  },
+  {
+    "id": "q17",
+    "language": "Bengali",
+    "query": "ভারতের সংবিধান অনুযায়ী আইনি কর্তৃত্ব ছাড়া কোনো ব্যক্তিকে তার সম্পত্তি থেকে বঞ্চিত না করার নিয়ম কী?",
+    "expected_id": "hf_statute_053",
+    "expected_authority": "RERA Housing"
+  },
+  {
+    "id": "q18",
+    "language": "Tamil",
+    "query": "ஐபிசி பிரிவு 354A-ன் கீழ் பாலியல் துன்புறுத்தல் குற்றத்திற்கான தண்டனை என்ன?",
+    "expected_id": "hf_statute_095",
+    "expected_authority": "Labor & Employment"
+  },
+  {
+    "id": "q19",
+    "language": "Hindi",
+    "query": "भारतीय दंड संहिता की धारा 420 के तहत धोखाधड़ी और बेईमानी से संपत्ति की सुपुर्दगी कराने के बारे में क्या नियम हैं?",
+    "expected_id": "hf_statute_007",
+    "expected_authority": "Consumer Court"
+  },
+  {
+    "id": "q20",
+    "language": "English",
+    "query": "Are oral contracts enforceable under the Indian Contract Act, 1872 and what are the challenges in proving them?",
+    "expected_id": "hf_statute_024",
+    "expected_authority": "Consumer Court"
+  }
+]
