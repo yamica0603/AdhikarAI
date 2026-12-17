@@ -219,6 +219,17 @@ def apply_theme_css(night_mode: bool) -> None:
         [data-testid="stSidebar"] > div:first-child {{
             background-color: transparent !important;
         }}
+        [class*="st-key-sidebar_eval"] [data-testid="stMetricValue"] {{
+            font-size: 1.15rem !important;
+            line-height: 1.25 !important;
+            font-weight: 700 !important;
+        }}
+        [class*="st-key-sidebar_eval"] [data-testid="stMetricLabel"] {{
+            font-size: 0.78rem !important;
+        }}
+        [class*="st-key-sidebar_eval"] [data-testid="stMetric"] {{
+            padding: 2px 0 !important;
+        }}
         .stApp h1, .stApp h2, .stApp h3, .stApp h4,
         .stApp p, .stApp li, .stApp label, .stApp span,
         [data-testid="stMetricValue"], [data-testid="stMetricLabel"] {{
@@ -544,19 +555,20 @@ def main() -> None:
         )
         st.divider()
         eval_metrics = load_eval_metrics()
-        st.markdown(f"**📊 Model Evaluation ({eval_metrics['Query Count']} Queries)**")
-        m_col1, m_col2 = st.columns(2)
-        with m_col1:
-            st.metric("Recall@1", eval_metrics["Recall@1"])
-            st.metric("Recall@5", eval_metrics["Recall@5"])
-            st.metric("MRR", eval_metrics["MRR"])
-        with m_col2:
-            st.metric("Recall@3", eval_metrics["Recall@3"])
-            st.metric("Authority", eval_metrics["Authority Acc"])
-        st.caption(
-            f"p50 latency: {eval_metrics['Median Latency']} · Mean: {eval_metrics['Mean Latency']} "
-            "(Standard, Noisy/Colloquial & Court Precedents, `evaluation/results.md`)"
-        )
+        with st.container(key="sidebar_eval"):
+            st.markdown(f"**📊 Model Evaluation ({eval_metrics['Query Count']} Queries)**")
+            m_col1, m_col2 = st.columns(2)
+            with m_col1:
+                st.metric("Recall@1", eval_metrics["Recall@1"])
+                st.metric("Recall@5", eval_metrics["Recall@5"])
+                st.metric("MRR", eval_metrics["MRR"])
+            with m_col2:
+                st.metric("Recall@3", eval_metrics["Recall@3"])
+                st.metric("Authority", eval_metrics["Authority Acc"])
+            st.caption(
+                f"p50 latency: {eval_metrics['Median Latency']} · Mean: {eval_metrics['Mean Latency']} "
+                "(Standard, Noisy/Colloquial & Court Precedents, `evaluation/results.md`)"
+            )
         st.divider()
         st.caption(
             "Powered exclusively by **BharatGen Param 2 Embedding** (`param2-embedding`) "
